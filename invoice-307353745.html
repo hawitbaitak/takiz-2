@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فاتورة ضريبية - هوية بيتك - طلب #307353745</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0f2650;
+            --secondary-color: #eef2f8;
+            --accent-color: #f3b25f;
+            --hover-bg: #eaf0f8;
+            --text-color: #333333;
+            --border-color: #dddddd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f7f7f7;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .control-panel {
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 11px 22px;
+            font-size: 15px;
+            font-family: inherit;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1.5px solid var(--primary-color);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .fit-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-top: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .instructions {
+            font-size: 13px;
+            color: #666;
+            margin: 8px 0 0 0;
+        }
+
+        .invoice-container {
+            --cell-py: 10px;
+            --cell-px: 10px;
+            --section-gap: 24px;
+            --font-h1: 30px;
+            --font-h3: 17px;
+            --font-body: 13.5px;
+            --font-table: 13.5px;
+            --font-meta: 12px;
+            --font-totals: 13.5px;
+            --font-grand: 15.5px;
+            --font-footer: 12px;
+            --img-logo: 145px;
+            --img-qr: 115px;
+            --img-stamp: 118px;
+            --line-h: 1.55;
+
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 36px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .invoice-container.is-measuring .no-print {
+            display: none !important;
+        }
+
+        .invoice-container.is-measuring .header {
+            margin-bottom: var(--section-gap);
+            padding-bottom: calc(var(--section-gap) * 0.65);
+        }
+
+        .invoice-container.is-measuring .parties,
+        .invoice-container.is-measuring table.items-table,
+        .invoice-container.is-measuring .totals-container {
+            margin-bottom: var(--section-gap);
+        }
+
+        .invoice-container.is-measuring .footer {
+            margin-top: calc(var(--section-gap) * 0.65);
+            padding-top: calc(var(--section-gap) * 0.65);
+        }
+
+        .editable {
+            transition: all 0.2s ease;
+            border-bottom: 1px dashed #cbd5e1;
+            display: inline;
+            border-radius: 2px;
+        }
+
+        .product-title.editable,
+        .product-meta.editable {
+            display: block;
+        }
+
+        .editable:hover, .editable:focus {
+            background-color: var(--hover-bg);
+            border-bottom: 1px dashed var(--primary-color);
+            outline: none;
+            cursor: text;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--section-gap);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 16px;
+            gap: 20px;
+        }
+
+        .header-right h1 {
+            color: var(--primary-color);
+            font-size: var(--font-h1);
+            font-weight: 800;
+            margin: 0 0 6px 0;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border-right: 3px solid var(--accent-color);
+            padding: 3px 12px;
+            font-size: var(--font-body);
+            font-weight: 700;
+            margin-bottom: 10px;
+            border-radius: 3px;
+        }
+
+        .header-right .info-line {
+            margin-bottom: 3px;
+            font-size: var(--font-body);
+            font-weight: 500;
+            line-height: var(--line-h);
+        }
+
+        .logo-frame {
+            width: var(--img-logo);
+            height: var(--img-logo);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-color);
+            flex-shrink: 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .logo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: scale(1.14) translateX(-3px);
+        }
+
+        /* Parties Section */
+        .parties {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--section-gap);
+            gap: 20px;
+        }
+
+        .party {
+            width: 48%;
+        }
+
+        .party h3 {
+            color: var(--primary-color);
+            font-size: var(--font-h3);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .party-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 7px;
+            padding-bottom: 4px;
+            border-bottom: 1.5px solid var(--secondary-color);
+        }
+
+        .party-tools {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .mini-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            line-height: 1.4;
+        }
+
+        .mini-btn:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .client-field {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+            margin: 3px 0;
+            font-size: var(--font-body);
+            line-height: var(--line-h);
+            font-weight: 500;
+        }
+
+        .client-field-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .field-label {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .mini-del {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 13px;
+            line-height: 1;
+            cursor: pointer;
+            font-weight: 700;
+            flex-shrink: 0;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.55;
+            transition: opacity 0.15s, background 0.15s;
+        }
+
+        .client-field:hover .mini-del,
+        .info-line:hover .mini-del,
+        .mini-del:hover {
+            opacity: 1;
+        }
+
+        .mini-del:hover {
+            background: #fecaca;
+        }
+
+        .info-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hidden-in-print {
+            opacity: 0.4;
+        }
+
+        .party p {
+            margin: 2px 0;
+            font-size: var(--font-body);
+            line-height: var(--line-h);
+            font-weight: 500;
+        }
+
+        .mono-num {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        a.site-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+        }
+
+        /* Table Section */
+        table.items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: var(--section-gap);
+        }
+
+        table.items-table th {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: var(--cell-py) var(--cell-px);
+            text-align: right;
+            font-size: var(--font-table);
+            border: 1px solid var(--primary-color);
+            line-height: 1.3;
+        }
+
+        table.items-table td {
+            padding: var(--cell-py) var(--cell-px);
+            border: 1px solid var(--border-color);
+            font-size: var(--font-table);
+            text-align: right;
+            vertical-align: top;
+            line-height: 1.4;
+        }
+
+        .center-text {
+            text-align: center !important;
+            vertical-align: middle !important;
+        }
+
+        .product-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .product-meta {
+            font-size: var(--font-meta);
+            color: #444;
+            line-height: 1.5;
+        }
+
+        /* Totals Section */
+        .totals-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: var(--section-gap);
+        }
+
+        .totals-table {
+            width: 420px;
+            border-collapse: collapse;
+        }
+
+        .totals-table td {
+            padding: calc(var(--cell-py) * 0.8) 12px;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            font-size: var(--font-totals);
+            line-height: 1.35;
+        }
+
+        .totals-table td:first-child {
+            font-weight: 700;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        .totals-table tr.grand-total td {
+            font-weight: 800;
+            font-size: var(--font-grand);
+            background-color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            border-top: 2px solid var(--primary-color);
+        }
+
+        .payment-ref {
+            font-size: calc(var(--font-totals) - 2px);
+            color: #555;
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        /* Footer Section */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+            gap: 18px;
+        }
+
+        .qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 220px;
+            flex-shrink: 0;
+        }
+
+        .qr-section img {
+            width: var(--img-qr);
+            height: var(--img-qr);
+            margin-bottom: 6px;
+            border: 1px solid var(--border-color);
+            padding: 4px;
+            background: #ffffff;
+        }
+
+        .qr-url {
+            font-size: calc(var(--font-footer) - 0.5px);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0 0 3px 0;
+            direction: ltr;
+            text-decoration: none;
+        }
+
+        .qr-section p {
+            font-size: calc(var(--font-footer) - 2px);
+            margin: 1px 0;
+            color: #555;
+            line-height: 1.35;
+        }
+
+        .stamp-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .stamp-section img {
+            max-width: var(--img-stamp);
+            max-height: var(--img-stamp);
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            opacity: 0.92;
+        }
+
+        .footer-info {
+            text-align: left;
+            font-size: var(--font-footer);
+            line-height: 1.55;
+            min-width: 230px;
+        }
+
+        .footer-info p {
+            margin: 1.5px 0;
+        }
+
+        .footer-info .mono-num {
+            font-weight: 600;
+        }
+
+        .footer-note {
+            margin-top: 6px !important;
+            color: #666;
+            font-size: calc(var(--font-footer) - 1px);
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm 10mm;
+            }
+            html, body {
+                width: 100%;
+                height: auto;
+                margin: 0 !important;
+                padding: 0 !important;
+                background-color: #ffffff !important;
+                overflow: visible !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .invoice-container {
+                box-shadow: none !important;
+                border: none !important;
+                border-top: 4px solid var(--primary-color) !important;
+                padding: 10px 0 0 0 !important;
+                margin: 0 auto !important;
+                max-width: none !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            .header, .parties, .totals-container, .footer, tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            .editable {
+                border: none !important;
+                background: transparent !important;
+            }
+            .party-header {
+                border-bottom: 1.5px solid var(--secondary-color);
+            }
+            .hidden-in-print {
+                display: none !important;
+            }
+            .client-field {
+                display: block !important;
+            }
+        }
+    </style>
+    <style id="auto-fit-print-style"></style>
+</head>
+<body>
+
+    <div class="control-panel no-print">
+        <div class="action-buttons">
+            <button type="button" class="btn" onclick="printSinglePage()">طباعة الفاتورة / حفظ كـ PDF (صفحة A4 واحدة)</button>
+            <a class="btn btn-outline" href="index.html">العودة للقالب الرئيسي</a>
+        </div>
+        <div class="fit-badge" id="fit-badge">📄 مقاس الطباعة: صفحة A4 واحدة — المقياس التلقائي: 100%</div>
+        <p class="instructions">فاتورة طلب <strong>#307353745</strong> — متجر <strong>هوية بيتك</strong>. الفاتورة مضبوطة تلقائياً لتُطبع في <strong>ورقة A4 واحدة فقط</strong>.</p>
+    </div>
+
+    <div class="invoice-container" id="invoice-container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-right">
+                <h1>فاتورة ضريبية</h1>
+                <div class="brand-subtitle">هوية بيتك — Home Identity</div>
+                <div class="info-line"><span>رقم الفاتورة: <span class="editable mono-num" contenteditable="true">INV-307353745</span></span><button type="button" class="mini-del no-print" onclick="this.parentElement.remove(); scheduleAutoFit();" title="حذف هذا السطر">×</button></div>
+                <div class="info-line"><span>التاريخ: <span class="editable mono-num" contenteditable="true">19-12-2026</span></span><button type="button" class="mini-del no-print" onclick="this.parentElement.remove(); scheduleAutoFit();" title="حذف هذا السطر">×</button></div>
+                <div class="info-line"><span>تاريخ الإستحقاق: <span class="editable mono-num" contenteditable="true">19-12-2026</span></span><button type="button" class="mini-del no-print" onclick="this.parentElement.remove(); scheduleAutoFit();" title="حذف هذا السطر">×</button></div>
+            </div>
+            <div class="header-left">
+                <div class="logo-frame">
+                    <img src="logo.png" alt="شعار هوية بيتك">
+                </div>
+            </div>
+        </div>
+
+        <!-- Parties -->
+        <div class="parties">
+            <!-- Client Info (Fully Editable & Customizable) -->
+            <div class="party" id="client-party">
+                <div class="party-header">
+                    <h3 class="editable" contenteditable="true" id="client-heading" oninput="scheduleAutoFit()">مصدرة إلى (العميل):</h3>
+                    <div class="party-tools no-print">
+                        <button type="button" class="mini-btn" onclick="addClientField()" title="إضافة بند جديد">+ بند</button>
+                        <button type="button" class="mini-btn" id="toggle-client-btn" onclick="toggleClientSection()" title="إخفاء أو إظهار قسم العميل من الطباعة">إخفاء</button>
+                        <button type="button" class="mini-btn" onclick="resetClientFields()" title="استعادة بيانات العميل">↺</button>
+                    </div>
+                </div>
+                <div id="client-fields"></div>
+            </div>
+
+            <!-- Supplier Info -->
+            <div class="party">
+                <div class="party-header">
+                    <h3>مصدرة من (المورد):</h3>
+                </div>
+                <p><strong>مؤسسة كوكب صالح حسين غالبي للتجارة</strong></p>
+                <p>المتجر: <strong>هوية بيتك (Home Identity)</strong></p>
+                <p>المملكة العربية السعودية، الرياض، حي المونسية</p>
+                <p>مبنى 8057، شارع رقم 132، الرمز البريدي 13246، العنوان المختصر: RUMC8057</p>
+                <p>السجل التجاري: <span class="mono-num">1010460174</span></p>
+                <p>الرقم الوطني الموحد: <span class="mono-num">7004743964</span></p>
+                <p>الرقم الضريبي: <span class="mono-num">310236446600003</span></p>
+                <p>خدمة العملاء: <span class="mono-num">0546453589</span></p>
+                <p>رقم التواصل: <span class="mono-num">0544782301</span></p>
+                <p>الموقع الإلكتروني: <a class="site-link" href="https://homeidentitysa.com/" target="_blank" rel="noopener">https://homeidentitysa.com/</a></p>
+            </div>
+        </div>
+
+        <!-- Invoice Table -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th style="width: 40%;">وصف المنتج أو الخدمة</th>
+                    <th class="center-text" style="width: 8%;">الكمية</th>
+                    <th class="center-text" style="width: 13%;">السعر (غير شامل الضريبة)</th>
+                    <th class="center-text" style="width: 13%;">المبلغ الخاضع للضريبة</th>
+                    <th class="center-text" style="width: 13%;">ضريبة القيمة المضافة</th>
+                    <th class="center-text" style="width: 13%;">المجموع (شامل الضريبة)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="product-title editable" contenteditable="true" oninput="scheduleAutoFit()">لوحة العنوان الوطني مع الأسم (47)</div>
+                        <div class="product-meta editable" contenteditable="true" oninput="scheduleAutoFit()">
+                            SKU: 0047 | الوزن: 2 كجم<br>
+                            • لون اللوحة: أسود (+19 ر.س)<br>
+                            • رمز العنوان الوطني: <span class="mono-num">RHSD7586</span><br>
+                            • الاسم: منزل د/ أحمد عبدالفتاح<br>
+                            • إضاءة طاقة شمسية: نعم (+199 ر.س)<br>
+                            • التصميم: النموذج المعروض
+                        </div>
+                    </td>
+                    <td class="center-text"><span class="editable mono-num" contenteditable="true">1</span></td>
+                    <td class="center-text"><span class="editable mono-num" contenteditable="true">440.00</span></td>
+                    <td class="center-text"><span class="editable mono-num" contenteditable="true">440.00</span></td>
+                    <td class="center-text"><span class="editable mono-num" contenteditable="true">(15%) 66.00</span></td>
+                    <td class="center-text"><span class="editable mono-num" contenteditable="true">506.00</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="totals-container">
+            <table class="totals-table">
+                <tr>
+                    <td>المجموع الفرعي (غير شامل الضريبة)</td>
+                    <td class="center-text"><span class="editable mono-num" contenteditable="true">SAR 440.00</span></td>
+                </tr>
+                <tr>
+                    <td>إجمالي ضريبة القيمة المضافة (15%)</td>
+                    <td class="center-text"><span class="editable mono-num" contenteditable="true">SAR 66.00</span></td>
+                </tr>
+                <tr class="grand-total">
+                    <td>المجموع شامل القيمة المضافة</td>
+                    <td class="center-text"><span class="editable mono-num" contenteditable="true">SAR 506.00</span></td>
+                </tr>
+                <tr>
+                    <td>طريقة الدفع</td>
+                    <td class="center-text">
+                        <span class="editable" contenteditable="true">البطاقة الائتمانية</span><br>
+                        <span class="payment-ref">auth_LV05G1120261641s9ZN1912232</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Footer & QR Code & Stamp -->
+        <div class="footer">
+            <div class="qr-section">
+                <img src="qr-homeidentity.png" alt="QR Code - هوية بيتك">
+                <a class="qr-url" href="https://homeidentitysa.com/" target="_blank" rel="noopener">https://homeidentitysa.com/</a>
+                <p>رمز الاستجابة السريعة مشفر بحسب متطلبات هيئة الزكاة والضريبة والجمارك للفوترة الإلكترونية</p>
+                <p dir="ltr" style="text-align: center;">This QR code is encoded as per ZATCA e-invoicing requirements</p>
+            </div>
+
+            <div class="stamp-section">
+                <img src="logo2.png" alt="ختم هوية بيتك">
+            </div>
+
+            <div class="footer-info">
+                <p><strong>مؤسسة كوكب صالح حسين غالبي للتجارة</strong></p>
+                <p>المتجر: <strong>هوية بيتك</strong></p>
+                <p>السجل التجاري: <span class="mono-num">1010460174</span></p>
+                <p>الرقم الوطني الموحد: <span class="mono-num">7004743964</span></p>
+                <p>الرقم الضريبي: <span class="mono-num">310236446600003</span></p>
+                <p>خدمة العملاء: <span class="mono-num">0546453589</span></p>
+                <p>رقم التواصل: <span class="mono-num">0544782301</span></p>
+                <p class="footer-note">هذه الفاتورة الإلكترونية تم إنشاؤها عبر النظام</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const DEFAULT_CLIENT_FIELDS = [
+            { label: "الاسم", value: "Ahmed Abdelfattah", ltr: false },
+            { label: "العنوان", value: "الرياض، حي السليمانية، شارع وادي الجناح، مبنى 7542، الرقم الإضافي 3255، الرمز البريدي 12245، العنوان المختصر: RHSA7542", ltr: false },
+            { label: "رقم الجوال", value: "+966539376186", ltr: true },
+            { label: "رقم الطلب", value: "307353745", ltr: true },
+            { label: "الشحن", value: "مندوبنا (تصنيع وتوصيل وتركيب 7 - 12 يوم عمل)", ltr: false }
+        ];
+
+        function createClientFieldEl(label, value, ltr) {
+            const div = document.createElement("div");
+            div.className = "client-field";
+            const valClass = ltr ? "editable field-value mono-num" : "editable field-value";
+            div.innerHTML = `
+                <span class="client-field-text"><span class="editable field-label" contenteditable="true" oninput="scheduleAutoFit()">${label}</span>: <span class="${valClass}" contenteditable="true" oninput="scheduleAutoFit()">${value}</span></span>
+                <button type="button" class="mini-del no-print" onclick="removeClientField(this)" title="حذف هذا البند">×</button>
+            `;
+            return div;
+        }
+
+        function resetClientFields() {
+            const container = document.getElementById("client-fields");
+            const party = document.getElementById("client-party");
+            if (!container) return;
+            container.innerHTML = "";
+            DEFAULT_CLIENT_FIELDS.forEach(f => {
+                container.appendChild(createClientFieldEl(f.label, f.value, f.ltr));
+            });
+            if (party) {
+                party.classList.remove("hidden-in-print");
+                const toggleBtn = document.getElementById("toggle-client-btn");
+                if (toggleBtn) toggleBtn.textContent = "إخفاء";
+            }
+            const heading = document.getElementById("client-heading");
+            if (heading) heading.textContent = "مصدرة إلى (العميل):";
+            scheduleAutoFit();
+        }
+
+        function addClientField() {
+            const container = document.getElementById("client-fields");
+            if (!container) return;
+            const el = createClientFieldEl("بند جديد", "اكتب القيمة هنا", false);
+            container.appendChild(el);
+            const labelEl = el.querySelector(".field-label");
+            if (labelEl) labelEl.focus();
+            scheduleAutoFit();
+        }
+
+        function removeClientField(btn) {
+            btn.closest(".client-field")?.remove();
+            scheduleAutoFit();
+        }
+
+        function toggleClientSection() {
+            const party = document.getElementById("client-party");
+            const btn = document.getElementById("toggle-client-btn");
+            if (!party || !btn) return;
+            const hidden = party.classList.toggle("hidden-in-print");
+            btn.textContent = hidden ? "إظهار" : "إخفاء";
+            scheduleAutoFit();
+        }
+
+        const A4_PRINT_WIDTH_MM = 190;
+        const A4_MAX_HEIGHT_PX = 1020;
+
+        const DENSITY_LEVELS = [
+            { label: "طبيعي", pct: 100, gap: "14px", h1: "26px", h3: "15px", body: "12px",   table: "11.5px", meta: "10.5px", totals: "12px",   grand: "13.5px", footer: "11px",   py: "8px",   px: "7px",  logo: "105px", qr: "92px", stamp: "98px", lh: "1.45" },
+            { label: "مضغوط", pct: 90,  gap: "11px", h1: "23px", h3: "13.5px", body: "11px", table: "10.5px", meta: "9.5px",  totals: "11px",   grand: "12.5px", footer: "10px",   py: "6px",   px: "6px",  logo: "92px",  qr: "82px", stamp: "86px", lh: "1.38" },
+            { label: "مكثف",  pct: 80,  gap: "8px",  h1: "20px", h3: "12.5px", body: "10px", table: "9.5px",  meta: "8.8px",  totals: "10px",   grand: "11.5px", footer: "9.2px",  py: "4.5px", px: "5px",  logo: "80px",  qr: "72px", stamp: "74px", lh: "1.32" },
+            { label: "صغير",  pct: 70,  gap: "6px",  h1: "18px", h3: "11.5px", body: "9px",  table: "8.6px",  meta: "8px",    totals: "9.2px",  grand: "10.5px", footer: "8.5px",  py: "3.2px", px: "4px",  logo: "70px",  qr: "64px", stamp: "66px", lh: "1.26" },
+            { label: "دقيق",  pct: 62,  gap: "4px",  h1: "16px", h3: "10.5px", body: "8.3px",table: "7.8px",  meta: "7.3px",  totals: "8.5px",  grand: "9.5px",  footer: "8px",    py: "2.2px", px: "3.5px",logo: "60px",  qr: "56px", stamp: "58px", lh: "1.22" }
+        ];
+
+        function densityVarsCss(d) {
+            return `
+                --section-gap: ${d.gap};
+                --font-h1: ${d.h1};
+                --font-h3: ${d.h3};
+                --font-body: ${d.body};
+                --font-table: ${d.table};
+                --font-meta: ${d.meta};
+                --font-totals: ${d.totals};
+                --font-grand: ${d.grand};
+                --font-footer: ${d.footer};
+                --cell-py: ${d.py};
+                --cell-px: ${d.px};
+                --img-logo: ${d.logo};
+                --img-qr: ${d.qr};
+                --img-stamp: ${d.stamp};
+                --line-h: ${d.lh};
+            `;
+        }
+
+        function applyDensityInline(el, d) {
+            el.style.setProperty("--section-gap", d.gap);
+            el.style.setProperty("--font-h1", d.h1);
+            el.style.setProperty("--font-h3", d.h3);
+            el.style.setProperty("--font-body", d.body);
+            el.style.setProperty("--font-table", d.table);
+            el.style.setProperty("--font-meta", d.meta);
+            el.style.setProperty("--font-totals", d.totals);
+            el.style.setProperty("--font-grand", d.grand);
+            el.style.setProperty("--font-footer", d.footer);
+            el.style.setProperty("--cell-py", d.py);
+            el.style.setProperty("--cell-px", d.px);
+            el.style.setProperty("--img-logo", d.logo);
+            el.style.setProperty("--img-qr", d.qr);
+            el.style.setProperty("--img-stamp", d.stamp);
+            el.style.setProperty("--line-h", d.lh);
+        }
+
+        function clearDensityInline(el) {
+            [
+                "--section-gap", "--font-h1", "--font-h3", "--font-body",
+                "--font-table", "--font-meta", "--font-totals", "--font-grand",
+                "--font-footer", "--cell-py", "--cell-px", "--img-logo",
+                "--img-qr", "--img-stamp", "--line-h"
+            ].forEach(prop => el.style.removeProperty(prop));
+        }
+
+        function updateAutoFitA4() {
+            const container = document.getElementById("invoice-container");
+            const styleTag = document.getElementById("auto-fit-print-style");
+            const badge = document.getElementById("fit-badge");
+            if (!container || !styleTag) return;
+
+            const prevWidth = container.style.width;
+            const prevMaxWidth = container.style.maxWidth;
+            const prevPadding = container.style.padding;
+            const prevBorderTop = container.style.borderTopWidth;
+
+            container.classList.add("is-measuring");
+            container.style.maxWidth = "none";
+            container.style.width = `${A4_PRINT_WIDTH_MM}mm`;
+            container.style.padding = "10px 0 0 0";
+            container.style.borderTopWidth = "4px";
+
+            let chosen = DENSITY_LEVELS[0];
+            let measuredHeight = 0;
+
+            for (const lvl of DENSITY_LEVELS) {
+                chosen = lvl;
+                applyDensityInline(container, lvl);
+                measuredHeight = container.scrollHeight;
+                if (measuredHeight <= A4_MAX_HEIGHT_PX) break;
+            }
+
+            let zoomFactor = 1;
+            if (measuredHeight > A4_MAX_HEIGHT_PX) {
+                zoomFactor = Math.max(0.22, Math.min(1, (A4_MAX_HEIGHT_PX / measuredHeight) * 0.97));
+            }
+
+            clearDensityInline(container);
+            container.classList.remove("is-measuring");
+            container.style.width = prevWidth;
+            container.style.maxWidth = prevMaxWidth;
+            container.style.padding = prevPadding;
+            container.style.borderTopWidth = prevBorderTop;
+
+            const printWidthCss = zoomFactor < 1
+                ? `calc(${A4_PRINT_WIDTH_MM}mm / ${zoomFactor.toFixed(4)})`
+                : "100%";
+
+            styleTag.textContent = `
+                @media print {
+                    .invoice-container {
+                        ${densityVarsCss(chosen)}
+                        zoom: ${zoomFactor.toFixed(4)};
+                        width: ${printWidthCss} !important;
+                    }
+                }
+            `;
+
+            const effectivePct = Math.round(chosen.pct * zoomFactor);
+            if (badge) {
+                badge.textContent = `📄 مقاس الطباعة: صفحة A4 واحدة — المقياس التلقائي: ${effectivePct}% (${chosen.label})`;
+            }
+        }
+
+        let fitTimer = null;
+        function scheduleAutoFit() {
+            clearTimeout(fitTimer);
+            fitTimer = setTimeout(updateAutoFitA4, 80);
+        }
+
+        function printSinglePage() {
+            updateAutoFitA4();
+            window.print();
+        }
+
+        window.addEventListener("beforeprint", updateAutoFitA4);
+        window.addEventListener("load", () => {
+            updateAutoFitA4();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(updateAutoFitA4);
+            }
+        });
+        resetClientFields();
+        updateAutoFitA4();
+    </script>
+
+</body>
+</html>
